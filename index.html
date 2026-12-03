@@ -9,9 +9,6 @@
 body{background:#0c0c0c;color:#fff}
 a{color:#25D366}
 header{text-align:center;padding:22px 16px 22px;background:#000}
-.logo-box{display:flex;flex-direction:column;align-items:center;gap:6px}
-.logo-img{width:110px;height:110px;border-radius:50%;border:3px solid #ffcc00;object-fit:cover;background:#111}
-.logo-fallback{width:110px;height:110px;border-radius:50%;border:3px solid #ffcc00;background:#111;display:flex;align-items:center;justify-content:center;font-size:42px}
 header h1{font-size:34px;margin-top:10px;letter-spacing:1px}
 header h1 span{color:#ffcc00}
 header p{color:#ccc;margin-top:8px;padding:0 16px;line-height:1.5}
@@ -40,12 +37,8 @@ footer{text-align:center;padding:25px;color:#888;font-size:13px;line-height:1.6}
 <body>
 
 <header>
-<div class="logo-box">
-<!-- If logo.png is in same folder, it will show. If not, emoji logo shows -->
-<img class="logo-img" src="logo.png" alt="Tattoo Factory Logo" onerror="this.style.display='none';document.getElementById('fallbackLogo').style.display='flex'">
-<div id="fallbackLogo" class="logo-fallback" style="display:none">🏭🖋️</div>
+<div style="font-size:42px">🏭🖋️</div>
 <div style="font-size:11px;letter-spacing:3px;color:#ffcc00">INK • WORK • ART</div>
-</div>
 <h1>TATTOO <span>FACTORY</span></h1>
 <p>Professional Tattoo & Piercing Studio<br>Clean Fine Line Detail • Custom Designs • Hygienic</p>
 <span class="badge">★ 4.9 Rated</span><span class="badge">Open 11 AM Onwards</span><span class="badge">Jagamara, Bhubaneswar</span><br>
@@ -57,16 +50,24 @@ footer{text-align:center;padding:25px;color:#888;font-size:13px;line-height:1.6}
 <section>
 <div class="card">
 <h2>🎨 <span>Tattoo Design Idea Generator</span></h2>
-<p>Describe your idea. See design instantly. Send to us on WhatsApp.</p>
+<p>Describe your idea. We will make a custom design brief for you to send to Rakesh.</p>
 <label>What tattoo do you want?</label>
-<input id="idea" placeholder="Example: Shiva, Lion, Rose, Name, Dragon...">
+<input id="idea" placeholder="Example: Kaizen bull, Shiva, Lion...">
 <label>Body Part</label>
 <select id="part"><option>Forearm</option><option>Hand / Wrist</option><option>Shoulder</option><option>Back</option><option>Chest</option><option>Neck</option><option>Leg</option></select>
 <label>Style</label>
 <select id="style"><option>Black & Grey</option><option>Fine Line</option><option>Minimal</option><option>Realistic</option><option>Traditional</option><option>Color</option></select>
-<button class="btn" onclick="generate()">Show My Design Idea →</button>
-<p id="genText" style="font-size:13px;margin-top:8px"></p>
-<img id="genImg" alt="Generated tattoo">
+<button class="btn" onclick="generate()">Create My Design Brief →</button>
+
+<div id="previewCard" style="display:none;margin-top:16px;background:#111;border:1px solid #333;border-radius:12px;padding:18px;text-align:center">
+<div style="font-size:40px">✍️</div>
+<h3 id="previewTitle" style="font-size:20px;margin:8px 0">Kaizen Bull</h3>
+<p id="previewDesc" style="color:#ccc;font-size:14px;line-height:1.6;white-space:pre-line"></p>
+<p style="color:#ffcc00;font-size:12px;margin-top:10px">✓ Custom Design • Artist Rakesh will draw this<br>✓ Reference photo below is for style only</p>
+</div>
+
+<img id="genImg" alt="Reference style">
+<p id="genText" style="font-size:13px;margin-top:8px;color:#aaa"></p>
 <div id="genBtns" style="display:none;margin-top:12px">
 <a id="dlBtn" class="btn btn2" href="#" download>⬇ Download Photo</a>
 <a id="waGen" class="btn" href="#" target="_blank">Send this on WhatsApp</a>
@@ -150,25 +151,36 @@ footer{text-align:center;padding:25px;color:#888;font-size:13px;line-height:1.6}
 <script>
 const DESIGNS=[
 {key:['shiva','mahadev','trishul','om','shiv'],img:'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=800&q=80',name:'Lord Shiva - Black & Grey'},
-{key:['lion','tiger','sher'],img:'https://images.unsplash.com/photo-1562962230-16e4623d36f5?w=800&q=80',name:'Lion / Tiger - Realistic'},
+{key:['lion','tiger','sher','bull','kaizen','buffalo','cow'],img:'https://images.unsplash.com/photo-1562962230-16e4623d36f5?w=800&q=80',name:'Animal - Realistic / Bold'},
 {key:['rose','flower','lotus','kamal'],img:'https://images.unsplash.com/photo-1598371839697-4d9c9a5b6a0a?w=800&q=80',name:'Rose / Floral - Fine Line'},
 {key:['name','letter','mom','dad','minimal','small','maa','baba'],img:'https://images.unsplash.com/photo-1590246814883-57c511e9c1e3?w=800&q=80',name:'Name / Minimal - Fine Line'},
 {key:['dragon','snake','naag'],img:'https://images.unsplash.com/photo-1610595343762-8a5d237a5735?w=800&q=80',name:'Dragon - Traditional'},
 {key:['butterfly','bird','titli'],img:'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=800&q=80',name:'Butterfly - Color'},
 ];
+const NEUTRAL_IMG='https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=800&q=80';
 function generate(){
-let idea=document.getElementById('idea').value.toLowerCase()||'custom tattoo';
+let raw=document.getElementById('idea').value || 'Custom Tattoo';
+let idea=raw.toLowerCase();
 let part=document.getElementById('part').value;
 let style=document.getElementById('style').value;
 let found=null;
 for(let d of DESIGNS){for(let k of d.key){if(idea.includes(k)){found=d;break;}} if(found)break;}
-if(!found) found=DESIGNS[Math.floor(Math.random()*DESIGNS.length)];
 let img=document.getElementById('genImg');
-img.src=found.img; img.style.display='block';
-document.getElementById('genText').innerText='Your design idea is ready! - '+found.name+' (Artist will make final custom design)';
+let preview=document.getElementById('previewCard');
+preview.style.display='block';
+document.getElementById('previewTitle').innerText=raw;
+document.getElementById('previewDesc').innerText='Body Part: '+part+'\nStyle: '+style+'\n'+(found ? 'Reference Style: '+found.name : 'Custom Idea - Rakesh will draw a fresh design for you');
+if(found){
+img.src=found.img;
+document.getElementById('genText').innerText='Reference style photo: '+found.name+' - Final design will be custom made for you.';
+} else {
+img.src=NEUTRAL_IMG;
+document.getElementById('genText').innerText='This is a new custom idea. No copy-paste photo - Rakesh will draw it fresh for you. Reference photo is for studio style only.';
+}
+img.style.display='block';
 document.getElementById('genBtns').style.display='block';
-document.getElementById('dlBtn').href=found.img;
-let waText=encodeURIComponent('Hi Tattoo Factory! I want this tattoo: '+idea+' | Body part: '+part+' | Style: '+style+' | Design idea: '+found.name+' | Please tell me price.');
+document.getElementById('dlBtn').href=img.src;
+let waText=encodeURIComponent('Hi Tattoo Factory! I want a custom tattoo.\nIdea: '+raw+'\nBody part: '+part+'\nStyle: '+style+'\nPlease tell me price and make design.');
 document.getElementById('waGen').href='https://wa.me/917735777457?text='+waText;
 }
 function calc(){
