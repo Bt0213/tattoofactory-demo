@@ -8,37 +8,40 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0c0c0c;color:#fff}
 a{color:#25D366}
-header{text-align:center;padding:22px 16px 22px;background:#000}
-header h1{font-size:34px;margin-top:10px;letter-spacing:1px}
+header{text-align:center;padding:22px 16px;background:#000}
+header h1{font-size:34px;margin-top:10px}
 header h1 span{color:#ffcc00}
-header p{color:#ccc;margin-top:8px;padding:0 16px;line-height:1.5}
+header p{color:#ccc;margin-top:8px;line-height:1.5}
 .btn{display:inline-block;margin-top:14px;background:#25D366;color:#fff;padding:14px 26px;border-radius:30px;text-decoration:none;font-weight:bold;border:none;font-size:16px;cursor:pointer}
 .btn2{background:#fff;color:#000}
+.btn-small{display:block;background:#25D366;color:#fff;text-align:center;padding:11px;border-radius:0 0 12px 12px;text-decoration:none;font-weight:bold;font-size:14px}
 section{padding:24px 16px;max-width:820px;margin:auto}
 h2{margin-bottom:12px;font-size:22px}
 h2 span{color:#ffcc00}
 .card{background:#1a1a1a;padding:20px;border-radius:14px;margin-bottom:14px;line-height:1.6}
 .card p{color:#ccc}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.grid img{width:100%;height:175px;object-fit:cover;border-radius:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.work-card{background:#1a1a1a;border-radius:12px;overflow:hidden}
+.work-card img{width:100%;height:160px;object-fit:cover;display:block}
+.work-card p{padding:10px 10px 2px;font-size:14px;font-weight:bold}
+.work-card small{padding:0 10px 10px;display:block;color:#aaa;font-size:12px}
 input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;margin:6px 0 12px;font-size:15px}
 label{font-size:14px;color:#ddd}
-#genImg{width:100%;border-radius:12px;display:none;margin-top:10px;max-height:420px;object-fit:cover}
+#genImg{width:100%;border-radius:12px;display:none;margin-top:12px;border:1px solid #333}
 .price{font-size:22px;color:#ffcc00;font-weight:bold}
 .badge{display:inline-block;background:#ffcc00;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:4px 4px 0 0}
 .artist{display:flex;gap:14px;align-items:center}
 .artist img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #ffcc00}
 details{background:#1a1a1a;padding:14px 16px;border-radius:10px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:bold}
-footer{text-align:center;padding:25px;color:#888;font-size:13px;line-height:1.6}
-@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.grid img{height:135px}}
+footer{text-align:center;padding:25px;color:#888;font-size:13px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.work-card img{height:135px}}
 </style>
 </head>
 <body>
 
 <header>
 <div style="font-size:42px">🏭🖋️</div>
-<div style="font-size:11px;letter-spacing:3px;color:#ffcc00">INK • WORK • ART</div>
 <h1>TATTOO <span>FACTORY</span></h1>
 <p>Professional Tattoo & Piercing Studio<br>Clean Fine Line Detail • Custom Designs • Hygienic</p>
 <span class="badge">★ 4.9 Rated</span><span class="badge">Open 11 AM Onwards</span><span class="badge">Jagamara, Bhubaneswar</span><br>
@@ -46,93 +49,117 @@ footer{text-align:center;padding:25px;color:#888;font-size:13px;line-height:1.6}
 <a class="btn btn2" href="tel:+917735777457">Call Now</a>
 </header>
 
-<!-- GENERATOR - FIXED -->
+<!-- 1. GALLERY FIRST - WITH BOOK BUTTON ON EVERY PIC -->
+<section>
+<h2>Our Work <span>• Book Your Style</span></h2>
+<p style="color:#aaa;font-size:14px;margin-bottom:14px">Tap Book on any design you like. It will open WhatsApp with that design name.</p>
+<div class="grid">
+
+<div class="work-card">
+<img src="https://images.unsplash.com/photo-1598371839697-4d9c9a5b6a0a?w=600&q=80">
+<p>Fine Line Rose</p><small>Forearm • ₹2,500 onwards</small>
+<a class="btn-small" href="https://wa.me/917735777457?text=Hi!%20I%20want%20Fine%20Line%20Rose%20tattoo%20like%20in%20your%20gallery">Book This →</a>
+</div>
+
+<div class="work-card">
+<img src="https://images.unsplash.com/photo-1562962230-16e4623d36f5?w=600&q=80">
+<p>Lion / Animal</p><small>Shoulder • ₹4,000 onwards</small>
+<a class="btn-small" href="https://wa.me/917735777457?text=Hi!%20I%20want%20Lion%20/%20Animal%20tattoo%20like%20in%20your%20gallery">Book This →</a>
+</div>
+
+<div class="work-card">
+<img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=600&q=80">
+<p>Lord Shiva</p><small>Back / Forearm • ₹3,500 onwards</small>
+<a class="btn-small" href="https://wa.me/917735777457?text=Hi!%20I%20want%20Lord%20Shiva%20tattoo%20like%20in%20your%20gallery">Book This →</a>
+</div>
+
+<div class="work-card">
+<img src="https://images.unsplash.com/photo-1590246814883-57c511e9c1e3?w=600&q=80">
+<p>Name / Minimal</p><small>Wrist • ₹1,500 onwards</small>
+<a class="btn-small" href="https://wa.me/917735777457?text=Hi!%20I%20want%20Name%20/%20Minimal%20tattoo%20like%20in%20your%20gallery">Book This →</a>
+</div>
+
+<div class="work-card">
+<img src="https://images.unsplash.com/photo-1610595343762-8a5d237a5735?w=600&q=80">
+<p>Dragon / Traditional</p><small>Full Arm • ₹6,000 onwards</small>
+<a class="btn-small" href="https://wa.me/917735777457?text=Hi!%20I%20want%20Dragon%20/%20Traditional%20tattoo%20like%20in%20your%20gallery">Book This →</a>
+</div>
+
+<div class="work-card">
+<img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80">
+<p>Butterfly / Color</p><small>Shoulder • ₹2,800 onwards</small>
+<a class="btn-small" href="https://wa.me/917735777457?text=Hi!%20I%20want%20Butterfly%20/%20Color%20tattoo%20like%20in%20your%20gallery">Book This →</a>
+</div>
+
+</div>
+<p style="color:#aaa;font-size:13px;margin-top:10px">Demo photos. We will replace with your real work.</p>
+</section>
+
+<!-- 2. GENERATOR -->
 <section>
 <div class="card">
-<h2>🎨 <span>Tattoo Design Idea Generator</span></h2>
-<p>Describe your idea. We will make a custom design brief for you to send to Rakesh.</p>
+<h2>🎨 <span>Design Brief Generator</span></h2>
+<p>Type your idea. It will make a Design Card with YOUR exact words. Send it to Rakesh.</p>
 <label>What tattoo do you want?</label>
-<input id="idea" placeholder="Example: Kaizen bull, Shiva, Lion...">
+<input id="idea" placeholder="Example: Kaizen bull">
 <label>Body Part</label>
 <select id="part"><option>Forearm</option><option>Hand / Wrist</option><option>Shoulder</option><option>Back</option><option>Chest</option><option>Neck</option><option>Leg</option></select>
 <label>Style</label>
 <select id="style"><option>Black & Grey</option><option>Fine Line</option><option>Minimal</option><option>Realistic</option><option>Traditional</option><option>Color</option></select>
-<button class="btn" onclick="generate()">Create My Design Brief →</button>
-
-<div id="previewCard" style="display:none;margin-top:16px;background:#111;border:1px solid #333;border-radius:12px;padding:18px;text-align:center">
-<div style="font-size:40px">✍️</div>
-<h3 id="previewTitle" style="font-size:20px;margin:8px 0">Kaizen Bull</h3>
-<p id="previewDesc" style="color:#ccc;font-size:14px;line-height:1.6;white-space:pre-line"></p>
-<p style="color:#ffcc00;font-size:12px;margin-top:10px">✓ Custom Design • Artist Rakesh will draw this<br>✓ Reference photo below is for style only</p>
-</div>
-
-<img id="genImg" alt="Reference style">
-<p id="genText" style="font-size:13px;margin-top:8px;color:#aaa"></p>
+<button class="btn" onclick="generate()">Generate Design Card →</button>
+<p id="genText" style="font-size:13px;margin-top:10px;color:#aaa"></p>
+<canvas id="myCanvas" width="600" height="600" style="display:none"></canvas>
+<img id="genImg" alt="Your design card">
 <div id="genBtns" style="display:none;margin-top:12px">
-<a id="dlBtn" class="btn btn2" href="#" download>⬇ Download Photo</a>
-<a id="waGen" class="btn" href="#" target="_blank">Send this on WhatsApp</a>
+<a id="dlBtn" class="btn btn2" href="#" download="tattoo-design.png">⬇ Download Design Card</a>
+<a id="waGen" class="btn" href="#" target="_blank">Send on WhatsApp</a>
 </div>
 </div>
 </section>
 
-<!-- CALCULATOR -->
+<!-- 3. CALCULATOR -->
 <section>
 <div class="card">
 <h2>💰 <span>Price Calculator</span></h2>
-<p>Get instant estimate. Final price depends on detail & size.</p>
-<label>Size (in inches)</label>
+<label>Size</label>
 <select id="size" onchange="calc()"><option value="1500">Small - 2 to 3 inch - ₹1,500 onwards</option><option value="3000" selected>Medium - 4 to 5 inch - ₹3,000 onwards</option><option value="6000">Large - 6 to 8 inch - ₹6,000 onwards</option><option value="12000">Full Sleeve / Back - ₹12,000 onwards</option></select>
 <label>Color Type</label>
 <select id="color" onchange="calc()"><option value="0">Black & Grey</option><option value="1000">Color (+₹1,000)</option><option value="2000">Realistic / Portrait (+₹2,000)</option></select>
-<label>Body Part Difficulty</label>
+<label>Body Part</label>
 <select id="difficult" onchange="calc()"><option value="0">Forearm / Shoulder - Normal</option><option value="500">Hand / Neck / Ribs (+₹500)</option></select>
 <p class="price" id="priceOut">Estimated: ₹3,000 - ₹4,500</p>
 <a id="waCalc" class="btn" href="#" target="_blank">Book at this price on WhatsApp</a>
 </div>
 </section>
 
-<!-- GALLERY -->
+<!-- 4. AFTERCARE -->
 <section>
-<h2>Our Work</h2>
-<div class="grid">
-<img src="https://images.unsplash.com/photo-1598371839697-4d9c9a5b6a0a?w=600&q=80">
-<img src="https://images.unsplash.com/photo-1562962230-16e4623d36f5?w=600&q=80">
-<img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=600&q=80">
-<img src="https://images.unsplash.com/photo-1590246814883-57c511e9c1e3?w=600&q=80">
-<img src="https://images.unsplash.com/photo-1610595343762-8a5d237a5735?w=600&q=80">
-<img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80">
-</div>
-<p style="color:#aaa;font-size:13px;margin-top:8px">Demo photos. We will replace with your real work.</p>
+<h2>Aftercare & Guide</h2>
+<details open><summary>🩹 Aftercare - First 7 Days</summary><p style="color:#ccc;margin-top:8px;line-height:1.6">1. Keep bandage 3-4 hours<br>2. Cream 2-3 times daily<br>3. Don't scratch / peel<br>4. No swimming, gym, sun for 7 days<br>5. Wear loose clothes</p></details>
+<details><summary>❓ First Time? Full Guide</summary><p style="color:#ccc;margin-top:8px;line-height:1.6">Step 1: Send idea on WhatsApp<br>Step 2: We make design + price<br>Step 3: Book date, come with ID<br>Step 4: Tattoo 1-3 hrs<br>Step 5: Aftercare kit + support</p></details>
+<details><summary>⚠️ Pain Level Guide</summary><p style="color:#ccc;margin-top:8px;line-height:1.6">Low: Forearm, Shoulder, Outer arm<br>Medium: Back, Chest, Leg<br>High: Ribs, Neck, Hand, Foot</p></details>
 </section>
 
-<!-- ARTIST -->
+<!-- 5. ARTIST -->
 <section>
 <div class="card">
 <h2>👨‍🎨 <span>Meet The Artist</span></h2>
 <div class="artist">
-<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Rakesh">
-<div><h3>Rakesh</h3><p>Head Tattoo Artist • 8+ Years Experience<br>Specialist in Fine Line, Black & Grey & Custom Designs</p></div>
+<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80">
+<div><h3>Rakesh</h3><p>Head Tattoo Artist • 8+ Years Experience<br>Fine Line, Black & Grey & Custom Designs</p></div>
 </div>
 <p style="margin-top:12px">“Har tattoo eka kahani. Mu aapanka kahani ku design re badhei debi.”</p>
-<a class="btn" href="https://wa.me/917735777457?text=Hi%20Rakesh!%20I%20want%20a%20custom%20tattoo%20design">Talk to Rakesh</a>
+<a class="btn" href="https://wa.me/917735777457?text=Hi%20Rakesh!%20I%20want%20a%20custom%20tattoo">Talk to Rakesh</a>
 </div>
 </section>
 
-<!-- ABOUT -->
+<!-- 6. ABOUT -->
 <section>
 <div class="card">
 <h2>About <span>Tattoo Factory</span></h2>
-<p>Tattoo Factory is Bhubaneswar's trusted tattoo & piercing studio in Jagamara. We focus on clean work, hygienic process, and custom designs - not copy-paste tattoos.</p>
+<p>Tattoo Factory is Bhubaneswar's trusted tattoo & piercing studio in Jagamara. Clean work, hygienic process, custom designs - not copy-paste tattoos.</p>
 <p style="margin-top:10px">✓ Sterilized needle kits - new for every client<br>✓ Painless piercing process<br>✓ Free design consultation<br>✓ Aftercare support on WhatsApp</p>
 </div>
-</section>
-
-<!-- AFTERCARE -->
-<section>
-<h2>Aftercare & Guide</h2>
-<details open><summary>🩹 Aftercare Tips - First 7 Days</summary><p style="color:#ccc;margin-top:8px;line-height:1.6">1. Keep bandage for 3-4 hours, then wash with lukewarm water.<br>2. Apply thin layer of aftercare cream 2-3 times daily.<br>3. Don't scratch, don't peel.<br>4. No swimming, no gym, no direct sun for 7 days.<br>5. Wear loose clothes.</p></details>
-<details><summary>❓ First Time? Full Guide</summary><p style="color:#ccc;margin-top:8px;line-height:1.6">Step 1: Send your idea on WhatsApp.<br>Step 2: We make design + tell price.<br>Step 3: Book date, come with ID.<br>Step 4: Tattoo takes 1-3 hours depending on size.<br>Step 5: We give aftercare kit + support.</p></details>
-<details><summary>⚠️ Pain Level Guide</summary><p style="color:#ccc;margin-top:8px;line-height:1.6">Low pain: Forearm, Shoulder, Outer arm.<br>Medium: Back, Chest, Leg.<br>High: Ribs, Neck, Hand, Foot.</p></details>
 </section>
 
 <!-- VISIT -->
@@ -146,53 +173,57 @@ footer{text-align:center;padding:25px;color:#888;font-size:13px;line-height:1.6}
 </div>
 </section>
 
-<footer>Tattoo Factory • Jagamara, Bhubaneswar<br>Made for demo - Real photos will be added after approval</footer>
+<footer>Tattoo Factory • Jagamara, Bhubaneswar</footer>
 
 <script>
-const DESIGNS=[
-{key:['shiva','mahadev','trishul','om','shiv'],img:'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=800&q=80',name:'Lord Shiva - Black & Grey'},
-{key:['lion','tiger','sher','bull','kaizen','buffalo','cow'],img:'https://images.unsplash.com/photo-1562962230-16e4623d36f5?w=800&q=80',name:'Animal - Realistic / Bold'},
-{key:['rose','flower','lotus','kamal'],img:'https://images.unsplash.com/photo-1598371839697-4d9c9a5b6a0a?w=800&q=80',name:'Rose / Floral - Fine Line'},
-{key:['name','letter','mom','dad','minimal','small','maa','baba'],img:'https://images.unsplash.com/photo-1590246814883-57c511e9c1e3?w=800&q=80',name:'Name / Minimal - Fine Line'},
-{key:['dragon','snake','naag'],img:'https://images.unsplash.com/photo-1610595343762-8a5d237a5735?w=800&q=80',name:'Dragon - Traditional'},
-{key:['butterfly','bird','titli'],img:'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=800&q=80',name:'Butterfly - Color'},
-];
-const NEUTRAL_IMG='https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=800&q=80';
 function generate(){
-let raw=document.getElementById('idea').value || 'Custom Tattoo';
-let idea=raw.toLowerCase();
-let part=document.getElementById('part').value;
-let style=document.getElementById('style').value;
-let found=null;
-for(let d of DESIGNS){for(let k of d.key){if(idea.includes(k)){found=d;break;}} if(found)break;}
-let img=document.getElementById('genImg');
-let preview=document.getElementById('previewCard');
-preview.style.display='block';
-document.getElementById('previewTitle').innerText=raw;
-document.getElementById('previewDesc').innerText='Body Part: '+part+'\nStyle: '+style+'\n'+(found ? 'Reference Style: '+found.name : 'Custom Idea - Rakesh will draw a fresh design for you');
-if(found){
-img.src=found.img;
-document.getElementById('genText').innerText='Reference style photo: '+found.name+' - Final design will be custom made for you.';
-} else {
-img.src=NEUTRAL_IMG;
-document.getElementById('genText').innerText='This is a new custom idea. No copy-paste photo - Rakesh will draw it fresh for you. Reference photo is for studio style only.';
-}
-img.style.display='block';
-document.getElementById('genBtns').style.display='block';
-document.getElementById('dlBtn').href=img.src;
-let waText=encodeURIComponent('Hi Tattoo Factory! I want a custom tattoo.\nIdea: '+raw+'\nBody part: '+part+'\nStyle: '+style+'\nPlease tell me price and make design.');
-document.getElementById('waGen').href='https://wa.me/917735777457?text='+waText;
+  let raw = document.getElementById('idea').value.trim() || 'Custom Tattoo';
+  let part = document.getElementById('part').value;
+  let style = document.getElementById('style').value;
+  let canvas = document.getElementById('myCanvas');
+  let ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#111111'; ctx.fillRect(0,0,600,600);
+  ctx.strokeStyle = '#ffcc00'; ctx.lineWidth = 6; ctx.strokeRect(15,15,570,570);
+  ctx.fillStyle = '#ffcc00'; ctx.font = 'bold 24px Arial'; ctx.textAlign = 'center';
+  ctx.fillText('TATTOO FACTORY', 300, 70);
+  ctx.fillStyle = '#888888'; ctx.font = '14px Arial';
+  ctx.fillText('CUSTOM DESIGN BRIEF  •  JAGAMARA, BHUBANESWAR', 300, 95);
+  ctx.strokeStyle = '#333333'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(100,120); ctx.lineTo(500,120); ctx.stroke();
+  ctx.font = '70px Arial'; ctx.fillText('🏭', 300, 210);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 36px Arial';
+  let words = raw.split(' '); let lines=[]; let line='';
+  for(let w of words){ if((line+' '+w).trim().length>18){lines.push(line.trim()); line=w;} else line+=' '+w; }
+  lines.push(line.trim());
+  let y=280; for(let l of lines){ ctx.fillText(l.toUpperCase(), 300, y); y+=42; }
+  y+=20; ctx.fillStyle = '#1a1a1a'; ctx.fillRect(80,y,440,140);
+  ctx.fillStyle = '#cccccc'; ctx.font = '20px Arial'; ctx.textAlign='left';
+  ctx.fillText('Body Part :  '+part, 110, y+40);
+  ctx.fillText('Style :  '+style, 110, y+80);
+  ctx.fillText('Artist :  Rakesh', 110, y+120);
+  ctx.textAlign='center'; ctx.fillStyle='#ffcc00'; ctx.font='bold 16px Arial';
+  ctx.fillText('Rakesh will draw your final custom design', 300, y+180);
+  ctx.fillStyle='#888888'; ctx.font='14px Arial';
+  ctx.fillText('Send this card on WhatsApp  •  077357 77457', 300, y+210);
+  let img=document.getElementById('genImg');
+  let dataUrl=canvas.toDataURL('image/png');
+  img.src=dataUrl; img.style.display='block';
+  document.getElementById('genText').innerText='Done! Your card for "'+raw+'" is ready. Download or send it.';
+  document.getElementById('genBtns').style.display='block';
+  document.getElementById('dlBtn').href=dataUrl;
+  let waText=encodeURIComponent('Hi Tattoo Factory! My design idea:\nIdea: '+raw+'\nBody part: '+part+'\nStyle: '+style+'\nPlease make design & tell price.');
+  document.getElementById('waGen').href='https://wa.me/917735777457?text='+waText;
 }
 function calc(){
-let s=parseInt(document.getElementById('size').value);
-let c=parseInt(document.getElementById('color').value);
-let d=parseInt(document.getElementById('difficult').value);
-let low=s+c+d, high=low+1500;
-document.getElementById('priceOut').innerText='Estimated: ₹'+low.toLocaleString('en-IN')+' - ₹'+high.toLocaleString('en-IN');
-let waText=encodeURIComponent('Hi Tattoo Factory! Calculator says my tattoo will be ₹'+low+' - ₹'+high+'. Size: '+document.getElementById('size').options[document.getElementById('size').selectedIndex].text+'. Please confirm price.');
-document.getElementById('waCalc').href='https://wa.me/917735777457?text='+waText;
+  let s=parseInt(document.getElementById('size').value);
+  let c=parseInt(document.getElementById('color').value);
+  let d=parseInt(document.getElementById('difficult').value);
+  let low=s+c+d, high=low+1500;
+  document.getElementById('priceOut').innerText='Estimated: ₹'+low.toLocaleString('en-IN')+' - ₹'+high.toLocaleString('en-IN');
+  let waText=encodeURIComponent('Hi Tattoo Factory! Calculator says ₹'+low+' - ₹'+high+'. Please confirm price.');
+  document.getElementById('waCalc').href='https://wa.me/917735777457?text='+waText;
 }
 calc();
 </script>
 </body>
-</html>
+  </html>
